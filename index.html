@@ -1,73 +1,260 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GeoForca - Jogo da Forca com temática voltada para Geografia.">
-    <link rel="stylesheet" href="assets/styles/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" href="./assets/img/favicon.png" type="image/x-icon">
-    <title>GeoForca</title>
+    <meta name="description" content="GeoForca — Explore o mundo, uma letra de cada vez.">
+    <meta name="theme-color" content="#102b28">
 
+    <title>GeoForca — Explore o mundo</title>
+
+    <link rel="stylesheet" href="./assets/styles/style.css?v=2">
+    <script defer src="./scripts/jogodaforca.js?v=2"></script>
 </head>
 
 <body>
-<header>
-    <h1><a href="https://murillocosta.github.io/geoforca/">Ge<span><img src="assets/img/favicon.png" alt="mundo" style="width: 25px;"></span>F<span><img src="assets/img/favicon.png" alt="mundo" style="width: 25px;"></span>rca</a></h1>
-</header>
-    <div class="container">
-        <div id="imagem"></div>
-        <div id="palavra-secreta">
-            
-        </div>
-        <div id="displayCategoria">
 
-        </div>
-        <div id="teclado">
-            <div class="teclas">
-                <button id="teclaQ" onclick="verificaLetra('Q')">Q</button>
-                <button id="teclaW" onclick="verificaLetra('W')">W</button>
-                <button id="teclaE" onclick="verificaLetra('E')">E</button>
-                <button id="teclaR" onclick="verificaLetra('R')">R</button>
-                <button id="teclaT" onclick="verificaLetra('T')">T</button>
-                <button id="teclaY" onclick="verificaLetra('Y')">Y</button>
-                <button id="teclaU" onclick="verificaLetra('U')">U</button>
-                <button id="teclaI" onclick="verificaLetra('I')">I</button>
-                <button id="teclaO" onclick="verificaLetra('O')">O</button>
-                <button id="teclaP" onclick="verificaLetra('P')">P</button>
+    <main class="app">
+
+        <header class="header">
+
+            <a class="brand" href="./">
+
+                <svg viewBox="0 0 48 48" fill="none"
+                     aria-hidden="true">
+                    <circle cx="24" cy="24" r="20"/>
+                    <ellipse cx="24" cy="24" rx="9" ry="20"/>
+                    <path d="M4 24h40M8 13h32M8 35h32"/>
+                </svg>
+
+                <span>Geo<span class="accent">Forca</span></span>
+
+            </a>
+
+            <div class="header-label">
+                <span class="live-dot"></span>
+                EXPEDIÇÃO GEOGRÁFICA
             </div>
 
-            <div class="teclas">
-                <button id="teclaA" onclick="verificaLetra('A')">A</button>
-                <button id="teclaS" onclick="verificaLetra('S')">S</button>
-                <button id="teclaD" onclick="verificaLetra('D')">D</button>
-                <button id="teclaF" onclick="verificaLetra('F')">F</button>
-                <button id="teclaG" onclick="verificaLetra('G')">G</button>
-                <button id="teclaH" onclick="verificaLetra('H')">H</button>
-                <button id="teclaJ" onclick="verificaLetra('J')">J</button>
-                <button id="teclaK" onclick="verificaLetra('K')">K</button>
-                <button id="teclaL" onclick="verificaLetra('L')">L</button>
-            </div>
+        </header>
 
-            <div class="teclas">
-                <button id="reiniciar">🔍</button>
-                <button id="teclaZ" onclick="verificaLetra('Z')">Z</button>
-                <button id="teclaX" onclick="verificaLetra('X')">X</button>
-                <button id="teclaC" onclick="verificaLetra('C')">C</button>
-                <button id="teclaV" onclick="verificaLetra('V')">V</button>
-                <button id="teclaB" onclick="verificaLetra('B')">B</button>
-                <button id="teclaN" onclick="verificaLetra('N')">N</button>
-                <button id="teclaM" onclick="verificaLetra('M')">M</button>
-            </div>
-        </div>
+        <section class="intro">
 
-        <footer>Coded by <a href="https://www.github.com/murillocosta" target="_blank">Murillo Costa</a>.</footer>
-        
-    </div>
-    
-    <script src="scripts/jogodaforca.js"></script>
+            <span class="eyebrow">O MUNDO É O SEU TABULEIRO</span>
+
+            <h1>
+                Explore o mundo,<br>
+                <em>uma letra de cada vez.</em>
+            </h1>
+
+            <p>
+                Descubra países, cidades e destinos
+                antes que suas tentativas acabem.
+            </p>
+
+        </section>
+
+        <section class="game">
+
+            <!-- Painel da forca -->
+
+            <aside class="field">
+
+                <div class="field-header">
+                    <span>01 / CAMPO</span>
+                    <span class="coordinates">23° 26′ S</span>
+                </div>
+
+                <div id="imagem">
+
+                    <svg class="illustration"
+                         viewBox="0 0 300 270"
+                         fill="none"
+                         aria-hidden="true">
+
+                        <!-- Referências cartográficas -->
+
+                        <g class="map-lines">
+                            <circle cx="150" cy="135" r="105"/>
+                            <circle cx="150" cy="135" r="75"/>
+                            <circle cx="150" cy="135" r="45"/>
+                            <path d="M20 135h260M150 15v240"/>
+                            <path d="M50 35l200 200M250 35L50 235"/>
+                        </g>
+
+                        <!-- Rosa dos ventos -->
+
+                        <g class="compass">
+                            <path d="M263 32v34M246 49h34"/>
+                            <path d="M263 32l-4 10 4-2 4 2z"
+                                  fill="currentColor"/>
+                            <text x="263" y="25"
+                                  text-anchor="middle">N</text>
+                        </g>
+
+                        <!-- Estrutura -->
+
+                        <g class="gallows">
+                            <path d="M43 239h215"/>
+                            <path d="M85 239V32h118v29"/>
+                            <path d="M85 75l43-43"/>
+                            <path d="M62 239l23-14 23 14"/>
+                        </g>
+
+                        <!-- Personagem -->
+
+                        <circle class="part"
+                                data-step="1"
+                                cx="203" cy="83" r="21"/>
+
+                        <path class="part"
+                              data-step="2"
+                              d="M203 104v63"/>
+
+                        <path class="part"
+                              data-step="3"
+                              d="M203 116l-35 35"/>
+
+                        <path class="part"
+                              data-step="4"
+                              d="M203 116l35 35"/>
+
+                        <path class="part"
+                              data-step="5"
+                              d="M203 167l-29 48"/>
+
+                        <path class="part"
+                              data-step="6"
+                              d="M203 167l29 48"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="attempts">
+
+                    <div class="attempts-heading">
+                        <span>Tentativas restantes</span>
+                        <strong id="tentativas">06 / 06</strong>
+                    </div>
+
+                    <div id="attempt-bars"
+                         class="attempt-bars"
+                         aria-hidden="true">
+                    </div>
+
+                </div>
+
+                <div class="field-footer">
+                    <span>GEO / 001</span>
+                    <span>EXPLORE • DISCOVER</span>
+                </div>
+
+            </aside>
+
+            <!-- Área do jogo -->
+
+            <section class="play">
+
+                <div class="play-header">
+
+                    <div>
+                        <span class="eyebrow">02 / DESAFIO</span>
+                        <h2>Qual é a palavra?</h2>
+                    </div>
+
+                    <div class="streak">
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="m13 2-9 12h7l-1 8 10-12h-7z"/>
+                        </svg>
+                        <strong id="sequencia">0</strong>
+                        <span>Sequência</span>
+                    </div>
+
+                </div>
+
+                <div class="category">
+
+                    <span class="category-icon">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             aria-hidden="true">
+                            <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/>
+                            <path d="M9 3v15M15 6v15"/>
+                        </svg>
+                    </span>
+
+                    <div>
+                        <span>CATEGORIA</span>
+                        <strong id="displayCategoria"></strong>
+                    </div>
+
+                </div>
+
+                <div id="palavra-secreta"
+                     role="group"
+                     aria-label="Palavra secreta">
+                </div>
+
+                <div id="mensagem"
+                     class="message"
+                     role="status"
+                     aria-live="polite">
+                    Escolha uma letra para começar.
+                </div>
+
+                <div id="teclado"
+                     aria-label="Teclado virtual">
+                </div>
+
+                <div class="actions">
+
+                    <span class="keyboard-hint">
+                        Você também pode usar o teclado.
+                    </span>
+
+                    <button id="reiniciar"
+                            class="new-game"
+                            type="button">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 1 3 7"/>
+                            <path d="M3 5v7h7"/>
+                        </svg>
+
+                        Nova palavra
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="footer">
+
+            <span>
+                GEOFORCA / GEOGRAPHY GAME
+            </span>
+
+            <span>
+                Desenvolvido por
+                <a href="https://github.com/murillocosta"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Murillo Costa
+                </a>
+            </span>
+
+        </footer>
+
+    </main>
+
 </body>
-
 </html>
